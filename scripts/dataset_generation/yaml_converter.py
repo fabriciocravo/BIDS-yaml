@@ -4,7 +4,6 @@ import sys
 from . import utils
 from scripts.path_names import DATASET_YAMLS, DATASET_CACHE
 import os
-from pathlib import Path
 from .dfs_yaml import dfs_yaml
 
 
@@ -37,7 +36,7 @@ def convert_yaml_to_dataset(yaml_file, full_path=False, dataset_path=False):
     # DFS start of the exploration
     dfs_yaml(dataset_dict['dataset'], dataset_path, dataset_dict)
 
-    return dataset_path
+    return os.path.join(dataset_path, dataset_name)
 
 
 

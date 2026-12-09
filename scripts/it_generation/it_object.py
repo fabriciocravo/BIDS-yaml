@@ -15,7 +15,7 @@ def it_yaml(yaml_full_name):
         yaml_dir = yaml_full_name.parent
         convert_yaml_to_dataset(
             yaml_file=yaml_file,
-            full_patah=yaml_dir,
+            full_path=yaml_dir,
             dataset_path=workdir
         )
 
