@@ -1,4 +1,3 @@
 pandas
 PyYAML
-tempfile
 pytest
