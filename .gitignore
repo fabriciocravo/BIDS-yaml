@@ -1,4 +1,5 @@
 # Repo specific
+local_test/*
 dataset_cache/*
 !dataset_cache/read_me.txt
 validator_cache/*
