@@ -1,11 +1,11 @@
 from scripts.it_generation.it_object import it_yaml
-from scripts.path_names import DATASET_YAMLS
+from scripts.path_names import TEST_YAMLS
 import os
 import json
 
 
 def test_directory_exitance():
-    yaml_full_name = os.path.join(DATASET_YAMLS, 'first_example.yaml')
+    yaml_full_name = os.path.join(TEST_YAMLS, 'first_example.yaml')
     with it_yaml(yaml_full_name) as dataset_dir:
 
         iter_res = sorted(p for p in dataset_dir.iterdir())
@@ -19,5 +19,11 @@ def test_directory_exitance():
 
             assert data['Name'] == 'test'
             assert data['BIDSVersion'] == '1.10.0'
+
+
+def test_directory_exitance():
+    yaml_full_name = os.path.join(TEST_YAMLS, 'first_example.yaml')
+    with it_yaml(yaml_full_name) as dataset_dir:
+        pass
         
     

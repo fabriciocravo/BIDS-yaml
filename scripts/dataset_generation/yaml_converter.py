@@ -7,6 +7,7 @@ import os
 from .dfs_yaml import dfs_yaml
 from pathlib import Path
 
+
 def convert_yaml_to_dataset(yaml_file, full_path=False, dataset_path=False):
 
     if not full_path:
@@ -37,6 +38,13 @@ def convert_yaml_to_dataset(yaml_file, full_path=False, dataset_path=False):
     dfs_yaml(dataset_dict['dataset'], dataset_path, dataset_dict)
 
     return Path(dataset_path)
+
+
+def dataset_to_yaml_converter(dataset_path):
+
+    dataset_path = Path(dataset_path)
+
+    
 
 
 

@@ -1,5 +1,6 @@
 import os
 from . import utils
+from pathlib import Path
 
 
 def checks_dataset_file(dataset_dict, dir_name, file_name):
@@ -51,3 +52,26 @@ def dfs_yaml(node, dir_name, dataset_dict):
                 open(file_path, 'wb').close()
             else:
                 raise ValueError('Error file type not supported')
+
+
+def dfs_directory(next_node, current_path, current_list, dataset_dictonary):
+
+    # next node should be the name of file or directory
+    # so next_path is just the combination of current + next
+    next_path = os.path.join(current_path, next_node)
+
+    # check if next_path is directory
+    if os.path.isdir(next_path):
+        new_list = []
+
+        # add dictionary with next_node and new list
+        current_list.append({next_node: new_list})
+
+        # if it's directory, loop over it
+        for child in os.listdir(next_path):
+            dfs_directory(child, next_path, new_list, dataset_dictonary)
+
+    # check if next_path is file - stops branch
+    elif os.path.isfile(next_path):
+        
+        current_list.append(next_node)
